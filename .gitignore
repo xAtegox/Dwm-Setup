@@ -1,0 +1,28 @@
+# Build artifacts (suckless Makefiles)
+*.o
+*.gch
+/dwm/dwm
+/St/st
+/slock/slock
+/Dwmblocks/dwmblocks
+
+# Patch / backup leftovers
+*.orig
+*.rej
+*.bak
+*.backup
+*~
+
+# Distribution tarballs
+dwm-*.tar.gz
+st-*.tar.gz
+slock-*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS cruft
+.DS_Store
+.vscode/
+.idea/
