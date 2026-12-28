@@ -1,0 +1,28 @@
+#!/bin/sh
+# lock with slock and mute audio while locked (like an Fn mute key).
+#
+# slock itself drops to "nobody" and cannot touch your user audio session,
+# so this wrapper mutes the default sink *before* locking and restores the
+# previous mute state *after* unlocking. It runs as your real user, so it
+# behaves exactly like a hardware mute key.
+#
+# Works with both PulseAudio and PipeWire (pipewire-pulse) via `pactl`.
+
+SINK="@DEFAULT_SINK@"
+
+# Remember whether audio was already muted so we don't unmute what we
+# didn't mute.
+muted="$(pactl get-sink-mute "$SINK" 2>/dev/null | awk '{print $2}')"
+
+if [ "$muted" = "no" ]; then
+	pactl set-sink-mute "$SINK" 1
+fi
+
+slock "$@"
+status=$?
+
+if [ "$muted" = "no" ]; then
+	pactl set-sink-mute "$SINK" 0
+fi
+
+exit $status
